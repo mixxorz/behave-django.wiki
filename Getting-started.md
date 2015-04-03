@@ -89,7 +89,7 @@ Additionally, you can also utilize the unittest and Django assert library.
 #### Feature directories
 You can optionally specify where you want your feature files to be. You just have to add the `BEHAVE_FEATURES` settings to your settings.py
 
-	BEHAVE_SETTINGS = (
+	BEHAVE_FEATURES = (
         os.path.join(BASE_DIR, 'features'), # the default
         os.path.join(BASE_DIR, 'someapp', 'features'), # another directory
     )
