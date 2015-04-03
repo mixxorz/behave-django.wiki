@@ -1,12 +1,6 @@
 # behave-django
 Behave BDD integration for Django
 
-## Features
-* Web Browser Automation ready
-* Database transactions per scenario
-* Use Django's testing client
-* Use unittest + Django assert library
-
 ## Installation
 
 Install using pip
@@ -92,17 +86,19 @@ Additionally, you can also utilize the unittest and Django assert library.
         context.test.assertEqual(response.status_code, 200)
         context.test.assertContains(response, 'Behave Django works')
 
+#### Feature directories
+You can optionally specify where you want your feature files to be. You just have to add the `BEHAVE_FEATURES` settings to your settings.py
 
-## TODO
-* You should be able to set where you features directory will be.
-* You should be able to pass regular behave command line args.
-* You should see behave's unimplemented step hints.
-* Support for Django 1.4.x, 1.6.x, 1.7.x, 1.8 on Python 2.6, 2.7, 3, 3.3, 3.4.
+	BEHAVE_SETTINGS = (
+        os.path.join(BASE_DIR, 'features'), # the default
+        os.path.join(BASE_DIR, 'someapp', 'features'), # another directory
+    )
+
+#### Behave command line options
+You can use your regular behave command line options as arguments to the behave management command
+
+	python manage.py behave --tags @wip
+
 
 ## Contributing
 [[Read the quick contributing guide|Contributing]]
-
-
-## Changelog
-### 0.1.0
-* Initial release
