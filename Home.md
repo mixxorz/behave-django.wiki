@@ -1,1 +1,3 @@
-Welcome to the behave-django wiki!
+# behave-django
+
+* Read the [[Getting started|Getting-started]] guide
