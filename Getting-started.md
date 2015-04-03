@@ -100,7 +100,7 @@ Additionally, you can also utilize the unittest and Django assert library.
 * Support for Django 1.4.x, 1.6.x, 1.7.x, 1.8 on Python 2.6, 2.7, 3, 3.3, 3.4.
 
 ## Contributing
-[Read the quick contributing guide](CONTRIBUTING.md)
+[[Read the quick contributing guide|Contributing]]
 
 
 ## Changelog
