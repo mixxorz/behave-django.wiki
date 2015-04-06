@@ -121,4 +121,4 @@ paths=my_project/apps/accounts/features/
           
 Notice that you can have multiple feature directories.
 
-If you're on Windows, this would be a good place to set `color=yes` to enable colorized output. (Because BDD just isn't the same without the colors ;))
+If you're on Windows, this would be a good place to set `color=yes` to enable colorized output. (Because BDD just isn't the same without the colors :wink: )
