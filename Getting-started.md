@@ -86,19 +86,20 @@ Additionally, you can also utilize the unittest and Django assert library.
         context.test.assertEqual(response.status_code, 200)
         context.test.assertContains(response, 'Behave Django works')
 
-#### Feature directories
-You can optionally specify where you want your feature files to be. You just have to add the `BEHAVE_FEATURES` settings to your settings.py
-
-	BEHAVE_FEATURES = (
-        os.path.join(BASE_DIR, 'features'), # the default
-        os.path.join(BASE_DIR, 'someapp', 'features'), # another directory
-    )
-
 #### Behave command line options
 You can use your regular behave command line options as arguments to the behave management command
 
 	python manage.py behave --tags @wip
 
+#### Behave configuration file
+The use of behave's configuration file is supported. Just create a behave.ini/.behaverc file in your project's root directory and behave will read it. You can read more about it [here](https://pythonhosted.org/behave/behave.html#configuration-files).
 
-## Contributing
-[[Read the quick contributing guide|Contributing]]
+If for example, you want to have you features directory somewhere else, in your .behaverc file, you could have
+
+    [behave]
+    paths=my_project/apps/accounts/features/
+          my_project/apps/polls/features/
+          
+Notice that you can have multiple feature directories.
+
+If you're on Windows, this would be a good place to set `color=yes` to enable colorized output. (Because BDD just isn't the same without the colors ;))
