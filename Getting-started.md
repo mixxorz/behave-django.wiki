@@ -6,7 +6,7 @@ Behave BDD integration for Django
 Install using pip
 
 ```bash
-pip install behave-django
+$ pip install behave-django
 ```
     
 Add `behave_django` to your `INSTALLED_APPS`
@@ -40,6 +40,7 @@ def after_scenario(context, scenario):
 Run `python manage.py behave`
 
 ```
+$ python manage.py behave
 Creating test database for alias 'default'...
 Feature: Running tests # features/running-tests.feature:1
   In order to prove that behave-django works
@@ -74,14 +75,14 @@ def visit(context, url):
 Each scenario is run inside a database transaction, just like your regular TestCases. So you can do something like:
 
 ```python
-@given(u'User exists')
-def create_user(context):
+@given(u'user "{username}" exists')
+def create_user(context, username):
     # This won't be here for the next scenario
-    User.objects.create_user(username='mixxorz', password-'thebestpassword')
+    User.objects.create_user(username=username, password-'correcthorsebatterystaple')
 ```
 
 #### Django's testing client
-Attached to the context is an instance of a TestCase. You can access this via `context.test`. This means you can do things like use Django's testing client.
+Attached to the context is an instance of TestCase. You can access it via `context.test`. This means you can do things like use Django's testing client.
 
 ```python
 # Using Django's testing client
@@ -91,34 +92,31 @@ def visit(context, url):
 ```
 
 #### unittest + Django assert library
-Additionally, you can also utilize the unittest and Django assert library.
+Additionally, you can utilize unittest and Django's assert library.
 
 ```python
-@when(u'I visit "{url}"')
-def visit(context, url):
-   	response = context.test.client.get(url)
-    context.test.assertEqual(response.status_code, 200)
-    context.test.assertContains(response, 'Behave Django works')
+@when(u'I should see "{text}"')
+def visit(context, text):
+    response = context.response # from previous step
+    context.test.assertContains(response, text)
 ```
 
 #### Behave command line options
-You can use your regular behave command line options as arguments to the behave management command
+You can use regular behave command line options with the behave management command.
 
 ```bash
-python manage.py behave --tags @wip
+$ python manage.py behave --tags @wip
 ```
 
 #### Behave configuration file
-The use of behave's configuration file is supported. Just create a behave.ini/.behaverc file in your project's root directory and behave will read it. You can read more about it [here](https://pythonhosted.org/behave/behave.html#configuration-files).
+You can use behave's configuration file. Just create a `behave.ini`/`.behaverc` file in your project's root directory and behave will pick it up. You can read more about it [here](https://pythonhosted.org/behave/behave.html#configuration-files).
 
-If for example, you want to have you features directory somewhere else, in your .behaverc file, you could have
+For example, you want to have you features directory somewhere else. In your .behaverc file, you can put
 
 ```INI
 [behave]
 paths=my_project/apps/accounts/features/
       my_project/apps/polls/features/
 ```
-          
-Notice that you can have multiple feature directories.
 
-If you're on Windows, this would be a good place to set `color=yes` to enable colorized output. (Because BDD just isn't the same without the colors :wink: )
+Behave should now look for your features in those folders.
