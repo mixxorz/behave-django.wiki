@@ -70,6 +70,25 @@ Example:
 def visit(context, url):
     context.browser.visit(context.base_url + url)
 ```
+
+Alternatively, there is a helper function `context.get_url()` that helps you get absolute URLs for your Django project. It takes an absolute path, a view name, or a model as an argument, similar to [django.shortcuts.redirect](https://docs.djangoproject.com/en/dev/topics/http/shortcuts/#redirect).
+
+Examples
+
+```python
+context.get_url()
+# Returns context.base_url
+context.get_url('/absolute/url/here')
+# Returns context.base_url + '/absolute/url/here'
+context.get_url('view-name')
+# Returns context.base_url + reverse('view-name')
+context.get_url('view-name', 'with args', and='kwargs')
+# Returns context.base_url + reverse('view-name', 'with args', and='kwargs')
+context.get_url(model_instance)
+# Returns context.base_url + model_instance.get_absolute_url()
+```
+
+
         
 #### Database transactions per scenario
 Each scenario is run inside a database transaction, just like your regular TestCases. So you can do something like:
