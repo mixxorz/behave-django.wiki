@@ -2,5 +2,4 @@
 
 Behave BDD integration for Django
 
-* Read the [[Getting started|Getting-started]] guide
-* Learn how to [[contribute|Contributing]]
+## We've moved the docs over to [pythonhosted](https://pythonhosted.org/behave-django/)!
